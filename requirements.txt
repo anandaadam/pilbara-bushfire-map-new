@@ -1,0 +1,23 @@
+streamlit==1.40.2
+plotly==5.24.1
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+jenkspy>=0.4
+requests>=2.31
+shapely>=2.0
+pyproj>=3.6
+scipy>=1.11
+# Untuk pembaruan data lewat API (Alur B):
+#   - ndvi_api.py butuh: requests, pyproj, numpy (sudah di atas)
+#   - iklim_api.py butuh: cdsapi (ERA5 dari Copernicus CDS), xarray, netCDF4
+#   - hotspot (nasa.py) butuh: requests (sudah di atas)
+# cdsapi perlu file ~/.cdsapirc berisi API key CDS. Lihat:
+#   https://cds.climate.copernicus.eu/how-to-api
+cdsapi>=0.7
+xarray>=2024.1
+netCDF4>=1.6
+matplotlib>=3.8
+# Hanya dipakai siapkan_akomodasi.py (konversi Excel akomodasi -> CSV sekali
+# jalan) -- TIDAK dipakai aplikasi utama saat runtime.
+openpyxl>=3.1
