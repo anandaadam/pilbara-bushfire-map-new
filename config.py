@@ -15,8 +15,8 @@ NASA_API_KEY = os.environ.get("NASA_FIRMS_KEY", "17f954a4f1abf08aff15fea283adbc5
 # variable CDS_URL/CDS_KEY, ATAU cukup biarkan kosong dan sediakan file
 # ~/.cdsapirc (cara resmi cdsapi, lihat https://cds.climate.copernicus.eu/how-to-api)
 # -- kalau keduanya kosong, cdsapi.Client() otomatis membaca ~/.cdsapirc sendiri.
-CDS_URL = os.environ.get("CDS_URL", "")
-CDS_KEY = os.environ.get("CDS_KEY", "")
+CDS_URL = os.environ.get("CDS_URL", "https://cds.climate.copernicus.eu/api")
+CDS_KEY = os.environ.get("CDS_KEY", "1f0c82fe-ffac-4080-91cc-f1f60e69373b")
 
 # Bounding box wilayah Pilbara, Australia Barat
 # format FIRMS: barat,selatan,timur,utara (lon_min,lat_min,lon_max,lat_max)
