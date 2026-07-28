@@ -97,6 +97,8 @@ def buat_peta(
         hover_name="cell_id",
         hover_data={
             "probabilitas": ":.3f",
+            "lat_c": ":.5f",
+            "lon_c": ":.5f",
             "jumlah_hotspot": True,
             "slope_mean": ":.2f",
             "aspect_mean": ":.0f",
@@ -109,6 +111,8 @@ def buat_peta(
         labels={
             "kelas_risiko": "Risk class",
             "probabilitas": "Probability",
+            "lat_c": "Latitude",
+            "lon_c": "Longitude",
             "jumlah_hotspot": "Hotspots",
             "kawasan": "Priority area",
             "slope_mean": "Slope (°)",
@@ -218,6 +222,7 @@ def buat_peta(
                 ],
                 hovertemplate=(
                     "<b>Area %{text}</b><br>"
+                    "Lat: %{lat:.5f} · Lon: %{lon:.5f}<br>"
                     "Location: %{customdata[4]}<br>"
                     "Cell count: %{customdata[0]}<br>"
                     "Area: %{customdata[1]:,.0f} km²<br>"
