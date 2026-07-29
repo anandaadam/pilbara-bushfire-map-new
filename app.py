@@ -198,8 +198,8 @@ kawasan = hasil.get("kawasan")
 
 # ---------------------------- Ringkasan ----------------------------------
 k3, k4 = st.columns(2)
-k3.metric("High-risk cells", int((grid["kelas_risiko"] == "High").sum()))
-k4.metric("Priority areas", 0 if kawasan is None or kawasan.empty else len(kawasan))
+k3.metric("High risk cells", int((grid["kelas_risiko"] == "High").sum()))
+k4.metric("High risk areas", 0 if kawasan is None or kawasan.empty else len(kawasan))
 
 if not info.get("terlatih", False):
     st.warning(info.get("pesan", "Model is not trained."))
@@ -226,7 +226,7 @@ st.caption(
 
 # ------------------- Daftar kawasan prioritas ----------------------------
 if tandai_pola:
-    st.subheader("Priority areas list")
+    st.subheader("High risk areas list")
     if kawasan is None or kawasan.empty:
         st.info(
             "No adjacent cell groups meet the minimum requirement. "
@@ -235,9 +235,9 @@ if tandai_pola:
     else:
         st.dataframe(kawasan, use_container_width=True, hide_index=True)
         st.download_button(
-            "Download priority areas list (CSV)",
+            "Download High risk areas list (CSV)",
             data=kawasan.to_csv(index=False).encode("utf-8"),
-            file_name="priority_areas.csv",
+            file_name="high_risk_areas.csv",
             mime="text/csv",
         )
 
