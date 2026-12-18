@@ -9,7 +9,8 @@ https://firms.modaps.eosdis.nasa.gov/api/map_key/
 import os
 
 # API key NASA FIRMS (bisa dioverride lewat environment variable)
-NASA_API_KEY = os.environ.get("NASA_FIRMS_KEY", "17f954a4f1abf08aff15fea283adbc55")
+NASA_API_KEY = os.environ.get(
+    "NASA_FIRMS_KEY", "17f954a4f1abf08aff15fea283adbc55")
 
 # Kredensial CDS/ERA5 (dipakai core/iklim_api.py). Bisa diisi lewat environment
 # variable CDS_URL/CDS_KEY, ATAU cukup biarkan kosong dan sediakan file
@@ -18,6 +19,9 @@ NASA_API_KEY = os.environ.get("NASA_FIRMS_KEY", "17f954a4f1abf08aff15fea283adbc5
 CDS_URL = os.environ.get("CDS_URL", "https://cds.climate.copernicus.eu/api")
 CDS_KEY = os.environ.get("CDS_KEY", "1f0c82fe-ffac-4080-91cc-f1f60e69373b")
 
+CARTO_API_KEY = os.environ.get(
+    "CARTO_API_KEY", "cb1_5s3w_1_0e32a8453cac42500dc03614")
+MAP_STYLE = f"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json?key={CARTO_API_KEY}"
 # Bounding box wilayah Pilbara, Australia Barat
 # format FIRMS: barat,selatan,timur,utara (lon_min,lat_min,lon_max,lat_max)
 # Nilai mengikuti batas terluar poligon wilayah Pilbara resmi
@@ -126,7 +130,8 @@ FITUR = FITUR_STATIS + FITUR_DINAMIS
 # fitur membuat model "curang" karena belajar dari informasi yang baru ada
 # SETELAH kebakaran terjadi, bukan dari kondisi sebelum kebakaran.
 KOLOM_TARGET = "fire_occurred"
-KOLOM_BOCOR = ["hotspot_count", "max_frp"]  # sengaja tidak dipakai sebagai fitur
+# sengaja tidak dipakai sebagai fitur
+KOLOM_BOCOR = ["hotspot_count", "max_frp"]
 
 # Catatan dua variabel yang perlu kamu putuskan sendiri (lihat README):
 #
