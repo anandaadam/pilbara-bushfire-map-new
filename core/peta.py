@@ -34,7 +34,8 @@ def _skala_batang(fig, panjang_km: float = 100.0):
     fig.add_trace(
         go.Scattermapbox(
             lon=[lon0, lon0, lon0 + dlon, lon0 + dlon, None, lon_mid, lon_mid],
-            lat=[lat + tinggi, lat, lat, lat + tinggi, None, lat, lat + tinggi],
+            lat=[lat + tinggi, lat, lat, lat +
+                 tinggi, None, lat, lat + tinggi],
             mode="lines",
             line=dict(color="#212121", width=2),
             hoverinfo="skip",
@@ -77,10 +78,10 @@ def buat_peta(
 
     opasitas_sel: tingkat kepekatan warna sel (0.2 tembus pandang - 1 pekat).
 
-    basemap_di_atas: kalau True, lapisan sel diselipkan DI BAWAH layer
-    garis peta dasar Carto Positron (id layer "waterway" ke atas), sehingga
-    sungai, batas wilayah, jalan, dan label basemap tetap terlihat di atas
-    sel berwarna, tidak tertutup."""
+    basemap_di_atas: kalau True dan basemap Carto dengan API key aktif,
+    lapisan sel diselipkan DI BAWAH layer garis peta dasar Carto Positron
+    (id layer "waterway" ke atas), sehingga sungai, batas wilayah, jalan,
+    dan label basemap tetap terlihat di atas sel berwarna, tidak tertutup."""
     ada_kawasan = "kawasan" in grid_df.columns
     fig = px.choropleth_mapbox(
         grid_df,
@@ -90,7 +91,9 @@ def buat_peta(
         color="kelas_risiko",
         category_orders={"kelas_risiko": cfg.KELAS},
         color_discrete_map=cfg.WARNA_KELAS,
-        mapbox_style="carto-positron",
+        # URL style Carto + API key (lihat MAP_STYLE di config.py).
+        # Fallback "open-street-map" kalau key belum diisi.
+        mapbox_style=cfg.MAP_STYLE,
         center=_PUSAT,
         zoom=_ZOOM,
         opacity=opasitas_sel,
@@ -129,13 +132,14 @@ def buat_peta(
     #    dasar; pada grid kasar, garis tipis dipertahankan.
     # 2) basemap_di_atas: sel diselipkan sebelum layer "waterway" milik
     #    Carto Positron, jadi semua garis (sungai, batas, jalan) dan label
-    #    basemap dirender DI ATAS sel. Lapisan air laut juga ikut di atas
-    #    sel, sehingga tepi pantai tampak rapi.
+    #    basemap dirender DI ATAS sel. Layer "waterway" hanya ada di style
+    #    Carto, jadi hanya dipakai kalau API key tersedia.
     lebar_tepi = 0.5 if len(grid_df) <= 1200 else 0
+    pakai_below = basemap_di_atas and bool(cfg.CARTO_API_KEY)
     for tr in fig.data:  # saat ini hanya berisi trace kelas risiko dari px
         tr.marker.line.width = lebar_tepi
         tr.marker.line.color = "rgba(69, 90, 100, 0.55)"
-        if basemap_di_atas:
+        if pakai_below:
             tr.below = "waterway"
 
     # ---- Penanda pola persebaran (kawasan prioritas) ---------------------
@@ -165,7 +169,8 @@ def buat_peta(
                 zmin=0,
                 zmax=1,
                 colorscale=[[0, cfg.WARNA_KAWASAN], [1, cfg.WARNA_KAWASAN]],
-                marker=dict(opacity=0.25, line=dict(color=cfg.WARNA_KAWASAN, width=1)),
+                marker=dict(opacity=0.25, line=dict(
+                    color=cfg.WARNA_KAWASAN, width=1)),
                 showscale=False,
                 showlegend=False,
                 hoverinfo="skip",
@@ -217,7 +222,8 @@ def buat_peta(
                 textposition="middle center",
                 name="Area flags (priority order)",
                 customdata=[
-                    [f["jumlah_sel"], f["luas_km2"], f["rata_prob"], f["hotspot"], f.get("wilayah", "-")]
+                    [f["jumlah_sel"], f["luas_km2"], f["rata_prob"],
+                        f["hotspot"], f.get("wilayah", "-")]
                     for f in flags
                 ],
                 hovertemplate=(
